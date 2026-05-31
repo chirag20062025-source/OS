@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OS Exam Guide — CS1103</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#06060c;--card:#0d0d18;--card2:#111120;--border:#1c1c2e;--border2:#252538;
+  --u1:#7c3aed;--u1b:rgba(124,58,237,.12);--u1t:#c4b5fd;
+  --u2:#0284c7;--u2b:rgba(2,132,199,.12);--u2t:#7dd3fc;
+  --u3:#d97706;--u3b:rgba(217,119,6,.12);--u3t:#fcd34d;
+  --u4:#059669;--u4b:rgba(5,150,105,.12);--u4t:#6ee7b7;
+  --u5:#dc2626;--u5b:rgba(220,38,38,.12);--u5t:#fca5a5;
+  --tx:#e2e8f0;--sm:#94a3b8;--xs:#475569;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--tx);font-family:'Inter',sans-serif;line-height:1.65}
+
+/* ── HEADER ── */
+header{background:linear-gradient(160deg,#150730 0%,#06060c 60%);padding:2.5rem 1.5rem 2rem;border-bottom:1px solid var(--border)}
+.hi{max-width:980px;margin:0 auto}
+.badge{display:inline-flex;align-items:center;gap:.4rem;background:rgba(220,38,38,.15);border:1px solid rgba(220,38,38,.4);color:#fca5a5;padding:.2rem .85rem;border-radius:2rem;font-family:'JetBrains Mono',monospace;font-size:.68rem;letter-spacing:.1em;margin-bottom:1rem;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.55}}
+h1{font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:800;line-height:1.1;background:linear-gradient(135deg,#c4b5fd 20%,#67e8f9 60%,#fcd34d 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:.4rem}
+.sub{color:var(--sm);font-family:'JetBrains Mono',monospace;font-size:.78rem}
+
+/* ── UNIT TABS ── */
+.tabs{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:1.4rem}
+.tab{padding:.3rem .9rem;border-radius:6px;font-size:.75rem;font-family:'JetBrains Mono',monospace;cursor:pointer;border:1px solid var(--border2);color:var(--sm);background:transparent;transition:all .18s}
+.tab.all.on,.tab.all:hover{background:rgba(255,255,255,.07);border-color:#3f3f5a;color:var(--tx)}
+.tab.t1.on,.tab.t1:hover{background:var(--u1b);border-color:var(--u1);color:var(--u1t)}
+.tab.t2.on,.tab.t2:hover{background:var(--u2b);border-color:var(--u2);color:var(--u2t)}
+.tab.t3.on,.tab.t3:hover{background:var(--u3b);border-color:var(--u3);color:var(--u3t)}
+.tab.t4.on,.tab.t4:hover{background:var(--u4b);border-color:var(--u4);color:var(--u4t)}
+.tab.t5.on,.tab.t5:hover{background:var(--u5b);border-color:var(--u5);color:var(--u5t)}
+
+/* ── SEARCH ── */
+.sbar{max-width:980px;margin:1.4rem auto .4rem;padding:0 1.5rem}
+.sbar input{width:100%;background:var(--card);border:1px solid var(--border2);border-radius:8px;padding:.65rem 1rem;color:var(--tx);font-family:'JetBrains Mono',monospace;font-size:.8rem;outline:none;transition:border .18s}
+.sbar input:focus{border-color:#3f3f5a}
+
+/* ── MAIN ── */
+main{max-width:980px;margin:0 auto;padding:0 1.5rem 5rem}
+
+/* ── UNIT DIVIDER ── */
+.udiv{display:flex;align-items:center;gap:.9rem;margin:2rem 0 .7rem;padding:.8rem 1rem;border-radius:8px;border:1px solid}
+.udiv.d1{background:var(--u1b);border-color:rgba(124,58,237,.3)}
+.udiv.d2{background:var(--u2b);border-color:rgba(2,132,199,.3)}
+.udiv.d3{background:var(--u3b);border-color:rgba(217,119,6,.3)}
+.udiv.d4{background:var(--u4b);border-color:rgba(5,150,105,.3)}
+.udiv.d5{background:var(--u5b);border-color:rgba(220,38,38,.3)}
+.udiv.dX{background:rgba(255,255,255,.03);border-color:#2a2a3e}
+.un{font-family:'JetBrains Mono',monospace;font-size:2rem;font-weight:700;line-height:1}
+.d1 .un{color:var(--u1t)}.d2 .un{color:var(--u2t)}.d3 .un{color:var(--u3t)}.d4 .un{color:var(--u4t)}.d5 .un{color:var(--u5t)}.dX .un{color:var(--sm)}
+.uname{font-size:.95rem;font-weight:700}.udet{font-size:.75rem;color:var(--sm);margin-top:.1rem}
+
+/* ── ACCORDION ── */
+.acc{margin-bottom:.65rem;border:1px solid var(--border2);border-radius:9px;background:var(--card);overflow:hidden;transition:border-color .18s}
+.acc:hover{border-color:#2d2d45}
+.ach{padding:1rem 1.15rem;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:.8rem;user-select:none;transition:background .15s}
+.ach:hover{background:rgba(255,255,255,.02)}
+.ati{display:flex;align-items:center;gap:.55rem;font-size:.93rem;font-weight:600}
+.utag{font-family:'JetBrains Mono',monospace;font-size:.6rem;padding:.12rem .5rem;border-radius:4px;border:1px solid}
+.utag.t1{background:var(--u1b);color:var(--u1t);border-color:rgba(124,58,237,.3)}
+.utag.t2{background:var(--u2b);color:var(--u2t);border-color:rgba(2,132,199,.3)}
+.utag.t3{background:var(--u3b);color:var(--u3t);border-color:rgba(217,119,6,.3)}
+.utag.t4{background:var(--u4b);color:var(--u4t);border-color:rgba(5,150,105,.3)}
+.utag.t5{background:var(--u5b);color:var(--u5t);border-color:rgba(220,38,38,.3)}
+.chv{width:17px;height:17px;color:var(--xs);transition:transform .28s;flex-shrink:0}
+.acc.on .chv{transform:rotate(180deg)}
+.acb{display:none;padding:0 1.15rem 1.15rem;border-top:1px solid var(--border)}
+.acc.on .acb{display:block}
+
+/* ── CONTENT ── */
+h3{font-size:.75rem;font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.08em;margin:1.15rem 0 .55rem;display:flex;align-items:center;gap:.5rem}
+h3::after{content:'';flex:1;height:1px;background:var(--border)}
+.d1 h3{color:var(--u1t)}.d2 h3{color:var(--u2t)}.d3 h3{color:var(--u3t)}.d4 h3{color:var(--u4t)}.d5 h3{color:var(--u5t)}
+h3.c1{color:var(--u1t)}h3.c2{color:var(--u2t)}h3.c3{color:var(--u3t)}h3.c4{color:var(--u4t)}h3.c5{color:var(--u5t)}h3.cx{color:var(--sm)}
+
+p{color:var(--sm);font-size:.88rem;margin-bottom:.45rem}
+p strong{color:var(--tx)}
+
+.def{border-left:3px solid;padding:.65rem .9rem;border-radius:0 7px 7px 0;margin:.65rem 0;font-size:.86rem}
+.def.c1{background:var(--u1b);border-color:var(--u1);color:var(--u1t)}
+.def.c2{background:var(--u2b);border-color:var(--u2);color:var(--u2t)}
+.def.c3{background:var(--u3b);border-color:var(--u3);color:var(--u3t)}
+.def.c4{background:var(--u4b);border-color:var(--u4);color:var(--u4t)}
+.def.c5{background:var(--u5b);border-color:var(--u5);color:var(--u5t)}
+
+.tw{overflow-x:auto;margin:.65rem 0}
+table{width:100%;border-collapse:collapse;font-size:.8rem;font-family:'JetBrains Mono',monospace}
+th{padding:.5rem .7rem;text-align:left;font-size:.67rem;letter-spacing:.05em;background:rgba(255,255,255,.04);color:var(--sm)}
+td{padding:.42rem .7rem;border-bottom:1px solid var(--border);color:var(--sm);vertical-align:top}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:rgba(255,255,255,.015)}
+td:first-child{color:var(--tx)}
+
+pre,.code{background:#050510;border:1px solid var(--border);border-radius:7px;padding:.8rem 1rem;font-family:'JetBrains Mono',monospace;font-size:.77rem;color:#a5f3fc;overflow-x:auto;margin:.65rem 0;white-space:pre;line-height:1.85}
+.kw{color:#c4b5fd}.fn{color:#6ee7b7}.cm{color:#334155}.nu{color:#fcd34d}.st{color:#fca5a5}
+
+ol.steps{counter-reset:s;list-style:none;margin:.65rem 0}
+ol.steps li{counter-increment:s;padding:.4rem 0 .4rem 2.1rem;position:relative;font-size:.86rem;color:var(--sm);border-bottom:1px solid rgba(255,255,255,.03)}
+ol.steps li:last-child{border-bottom:none}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:.4rem;width:1.45rem;height:1.45rem;background:#181828;border:1px solid #2a2a40;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.64rem;color:var(--u1t)}
+
+.eg{background:rgba(5,150,105,.07);border:1px solid rgba(5,150,105,.22);border-radius:7px;padding:.8rem .95rem;margin:.65rem 0}
+.eg .el{font-family:'JetBrains Mono',monospace;font-size:.63rem;color:var(--u4t);text-transform:uppercase;letter-spacing:.1em;margin-bottom:.35rem}
+.eg p{color:#a7f3d0;font-size:.84rem}
+
+.warn{background:rgba(217,119,6,.07);border:1px solid rgba(217,119,6,.25);border-radius:7px;padding:.65rem .9rem;margin:.65rem 0;font-size:.84rem;color:#fde68a}
+.warn::before{content:'⚠️  '}
+
+/* ── IMPORTANT QUESTIONS ── */
+.iq-sec{margin-top:1.2rem}
+.iq-head{font-family:'JetBrains Mono',monospace;font-size:.68rem;color:#f87171;text-transform:uppercase;letter-spacing:.1em;margin-bottom:.5rem;display:flex;align-items:center;gap:.5rem}
+.iq-head::after{content:'';flex:1;height:1px;background:rgba(220,38,38,.2)}
+.iq{background:rgba(220,38,38,.06);border:1px solid rgba(220,38,38,.18);border-radius:7px;padding:.75rem .9rem;margin:.4rem 0}
+.qn{font-family:'JetBrains Mono',monospace;font-size:.62rem;color:#f87171;background:rgba(220,38,38,.15);border-radius:3px;padding:.08rem .35rem;margin-right:.5rem}
+.qt{color:#fecaca;font-size:.87rem;display:inline}
+.ans{margin-top:.45rem;padding-top:.45rem;border-top:1px solid rgba(220,38,38,.15);font-size:.82rem;color:var(--sm)}
+.ans strong{color:#cbd5e1}
+
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem;background:#050510;border-radius:7px;padding:.7rem .95rem;margin:.65rem 0;font-family:'JetBrains Mono',monospace;font-size:.77rem}
+.fs{background:rgba(124,58,237,.18);border:1px solid rgba(124,58,237,.4);color:#c4b5fd;padding:.25rem .65rem;border-radius:5px}
+.fa{color:var(--xs)}
+
+.hit{color:#6ee7b7!important;font-weight:700}.fault{color:#f87171!important;font-weight:700}
+
+@media(max-width:600px){header,main,.sbar{padding-left:1rem;padding-right:1rem}.ach,.acb{padding-left:.9rem;padding-right:.9rem}}
+</style>
+</head>
+<body>
+<header>
+<div class="hi">
+  <div class="badge">🔴 EXAM TOMORROW — CS1103</div>
+  <h1>Operating Systems<br>Complete Study Guide</h1>
+  <p class="sub">5 Units · All Topics · Important Questions + Answers · Solved Numericals</p>
+  <div class="tabs">
+    <div class="tab all on" onclick="filter('all',this)">📚 All Units</div>
+    <div class="tab t1" onclick="filter('u1',this)">Unit I — Intro &amp; System Calls</div>
+    <div class="tab t2" onclick="filter('u2',this)">Unit II — Processes &amp; Threads</div>
+    <div class="tab t3" onclick="filter('u3',this)">Unit III — Sync &amp; Deadlocks</div>
+    <div class="tab t4" onclick="filter('u4',this)">Unit IV — Memory &amp; Paging</div>
+    <div class="tab t5" onclick="filter('u5',this)">Unit V — Disk Scheduling</div>
+  </div>
+</div>
+</header>
+
+<div class="sbar"><input type="text" id="q" placeholder="🔍  Search topic, algorithm, keyword…" oninput="search()"></div>
+<main id="M">
+
+<!-- ═══════════ UNIT I ═══════════ -->
+<div class="udiv d1" data-u="u1">
+  <div class="un">I</div>
+  <div><div class="uname">Introduction to Operating Systems</div><div class="udet">OS Definition · Types · Functions · System Calls · Virtual Machines · Kernel Structures</div></div>
+</div>
+
+<div class="acc" data-u="u1">
+<div class="ach" onclick="tog(this)">
+  <div class="ati">💻 OS — Definition, Types &amp; Functions <span class="utag t1">Unit I</span></div>
+  <svg class="chv" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+</div>
+<div class="acb">
+  <div class="def c1">An <strong>Operating System</strong> is a program that controls execution of application programs and acts as interface between applications and hardware. The core is the <strong>kernel</strong> — the one program running at all times.</div>
+
+  <h3 class="c1">OS Functions (12 Key Functions)</h3>
+  <p><strong>1.</strong> Booting &nbsp;<strong>2.</strong> Memory Management &nbsp;<strong>3.</strong> Processor Management &nbsp;<strong>4.</strong> Device Management &nbsp;<strong>5.</strong> File Management &nbsp;<strong>6.</strong> I/O Management &nbsp;<strong>7.</strong> Security &nbsp;<strong>8.</strong> Performance Control &nbsp;<strong>9.</strong> Job Accounting &nbsp;<strong>10.</strong> Error Detection &nbsp;<strong>11.</strong> Coordination &nbsp;<strong>12.</strong> Basic Tasks</p>
+
+  <h3 class="c1">Types of OS (from slides)</h3>
+  <div class="tw"><table>
+    <tr><th>Type</th><th>Key Feature</th><th>Example</th></tr>
+    <tr><td>Batch</td><td>Groups similar jobs, no interaction</td><td>Bank payroll, insurance claims</td></tr>
+    <tr><td>Multiprogramming</td><td>Multiple programs in memory, CPU never idle</td><td>Early UNIX</td></tr>
+    <tr><td>Multitasking/Time-sharing</td><td>Rapid switching, each task gets a time slice (quantum)</td><td>Linux, Windows</td></tr>
+    <tr><td>Multiprocessing</td><td>Multiple CPUs; Symmetric (equal) or Asymmetric (master-slave)</td><td>Server OS</td></tr>
+    <tr><td>Real-Time (RTOS)</td><td>Hard RTOS: strict deadlines (missiles, cars). Soft RTOS: occasional miss OK (smartphones)</td><td>VxWorks, FreeRTOS</td></tr>
+    <tr><td>Embedded</td><td>Fixed software in ROM, no user-installed apps</td><td>QNX, Embedded Linux</td></tr>
+    <tr><td>Mobile</td><td>Core kernel + middleware for multimedia</td><td>Android (Linux-based), iOS</td></tr>
+  </table></div>
+
+  <h3 class="c1">Monolithic Kernel vs Microkernel (from slides)</h3>
+  <div class="tw"><table>
+    <tr><th>Feature</th><th>Monolithic Kernel</th><th>Microkernel</th></tr>
+    <tr><td>Basic idea</td><td>All OS services in one large kernel</td><td>Only essential services in kernel</td></tr>
+    <tr><td>Size</td><td>Large</td><td>Small</td></tr>
+    <tr><td>Services in kernel</td><td>Process mgmt, memory, FS, device drivers</td><td>Process mgmt, memory, IPC only</td></tr>
+    <tr><td>Performance</td><td>Faster — direct function calls</td><td>Slower — message passing</td></tr>
+    <tr><td>Stability</td><td>Less stable (one bug crashes system)</td><td>More stable and reliable</td></tr>
+    <tr><td>Security</td><td>Lower (all services have full access)</td><td>Higher (services run in user mode)</td></tr>
+    <tr><td>Communication</td><td>Function calls within kernel</td><td>Message passing (IPC)</td></tr>
+    <tr><td>Maintenance</td><td>Difficult</td><td>Easier</td></tr>
+    <tr><td>Examples</td><td>UNIX, Linux, Windows</td><td>Minix, QNX, Mach</td></tr>
+  </table></div>
+
+  <h3 class="c1">Virtual Machines</h3>
+  <p>Virtualization creates the illusion that each environment is running on its own private computer. A <strong>hypervisor</strong> (e.g. VMware, VirtualBox) manages VMs. The OS running on physical hardware is the <strong>host OS</strong>; OS inside VM is the <strong>guest OS</strong>.</p>
+  <p><strong>Benefits:</strong> Resource consolidation · Isolation · Flexibility · Cost reduction · Testing environments</p>
+
+  <div class="iq-sec">
+    <div class="iq-head">📝 Important Questions</div>
+    <div class="iq"><span class="qn">Q1</span><span class="qt">Define an OS. What are its main functions? (from slides)</span>
+    <div class="ans"><strong>Ans:</strong> OS = program controlling application execution + interface between user and hardware. Functions include: memory mgmt, process mgmt, device mgmt, file mgmt, security, I/O mgmt, error detection, accounting.</div></div>
+    <div class="iq"><span class="qn">Q2</span><span class="qt">Differentiate Monolithic Kernel and Microkernel with examples.</span>
+    <div class="ans"><strong>Ans:</strong> Monolithic: all services in kernel space, fast but one bug can crash system (Linux, UNIX). Microkernel: only basics (IPC, memory, process mgmt) in kernel, rest in user space — slower due to message passing but more stable (Minix, QNX, Mach).</div></div>
+    <div class="iq"><span class="qn">Q3</span><span class="qt">What is multiprogramming? How is it different from multitasking?</span>
+    <div class="ans"><strong>Ans:</strong> Multiprogramming = multiple programs in memory to keep CPU busy (one runs when another does I/O). Multitasking = logical extension — CPU switches rapidly among processes using time slices (quantum), giving illusion of simultaneous execution.</div></div>
+    <div class="iq"><span class="qn">Q4</span><span class="qt">What is a kernel? What is the difference between user mode and kernel mode?</span>
+    <div class="ans"><strong>Ans:</strong> Kernel = central part of OS managing CPU time and memory, always in memory. User mode = restricted, no direct hardware access. Kernel mode = privileged, full hardware access. Switch happens via system call (trap).</div></div>
+    <div class="iq"><span class="qn">Q5</span><span class="qt">What is a Virtual Machine? Name the components: Host OS, Guest OS, Hypervisor.</span>
+    <div class="ans"><strong>Ans:</strong> VM = software emulation of a complete computer. Host OS = OS on physical hardware. Guest OS = OS inside the VM. Hypervisor = software managing VMs (VMware, VirtualBox, Xen). Enables running multiple OSes simultaneously on one machine.</div></div>
+    <div class="iq"><span class="qn">Q6</span><span class="qt">Differentiate Hard Real-Time OS and Soft Real-Time OS with examples.</span>
+    <div class="ans"><strong>Ans:</strong> Hard RTOS: missing deadline is catastrophic (missile guidance, car airbags, factory automation). Soft RTOS: missing occasional deadline is acceptable (smartphones, multimedia, digital audio). Hard RTOS: VxWorks, FreeRTOS. Soft RTOS: Android, embedded Linux.</div></div>
+  </div>
+</div>
+</div>
+
+<div class="acc" data-u="u1">
+<div class="ach" onclick="tog(this)">
+  <div class="ati">⚙️ System Calls — Types, Workflow &amp; Examples <span class="utag t1">Unit I</span></div>
+  <svg class="chv" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+</div>
+<div class="acb">
+  <div class="def c1">A <strong>System Call</strong> is a programmatic method through which a user-level program requests a service (e.g. file I/O, process creation) from the OS kernel. It triggers a <strong>trap</strong> switching CPU from user mode → kernel mode.</div>
+
+  <h3 class="c1">Workflow (from slides)</h3>
+  <div class="flow">
+    <div class="fs">User Program</div><span class="fa">→</span>
+    <div class="fs">System Call (e.g. write)</div><span class="fa">→</span>
+    <div class="fs">Trap → Kernel Mode</div><span class="fa">→</span>
+    <div class="fs">OS Executes</div><span class="fa">→</span>
+    <div class="fs">Returns Result</div><span class="fa">→</span>
+    <div class="fs">Back to User Mode</div>
+  </div>
+
+  <h3 class="c1">5 Types of System Calls (from slides)</h3>
+  <div class="tw"><table>
+    <tr><th>Type</th><th>Purpose</th><th>Examples (Linux)</th></tr>
+    <tr><td>Process Control</td><td>Create, terminate, load, execute processes</td><td>fork(), exec(), exit(), wait()</td></tr>
+    <tr><td>File Management</td><td>Open, read, write, close files</td><td>open(), read(), write(), close()</td></tr>
+    <tr><td>Device Management</td><td>Request and release devices</td><td>ioctl(), read(), write()</td></tr>
+    <tr><td>Information Maintenance</td><td>Get/set system info</td><td>getpid(), alarm(), sleep()</td></tr>
+    <tr><td>Communication</td><td>Message passing, shared memory</td><td>pipe(), msgsnd(), msgrcv()</td></tr>
+  </table></div>
+
+  <h3 class="c1">write() System Call Example (from slides)</h3>
+  <pre><span class="kw">#include</span> &lt;stdio.h&gt;
+<span class="kw">#include</span> &lt;unistd.h&gt;
+<span class="kw">int</span> <span class="fn">main</span>() {
+    <span class="kw">char</span> message[] = <span class="st">"Hello, System Call!\n"</span>;
+    <span class="fn">write</span>(<span class="nu">1</span>, message, <span class="kw">sizeof</span>(message)); <span class="cm">// fd=1 is stdout</span>
+    <span class="kw">return</span> <span class="nu">0</span>;
+}
+<span class="cm">// File Descriptors: 0 = stdin, 1 = stdout, 2 = stderr</span></pre>
+  <p>write() flow: user calls write() → trap → kernel checks permissions → finds file descriptor → copies data to kernel buffer → writes to device → returns bytes written.</p>
+
+  <h3 class="c1">Interrupt vs Trap</h3>
+  <div class="tw"><table>
+    <tr><th>Property</th><th>Interrupt</th><th>Trap (System Call)</th></tr>
+    <tr><td>Source</td><td>External hardware (keyboard, timer, disk)</td><td>Software — user program deliberately</td></tr>
+    <tr><td>Timing</td><td>Asynchronous — any time</td><td>Synchronous — specific instruction</td></tr>
+    <tr><td>Example</td><td>Timer fires, key pressed</td><td>fork(), write(), read()</td></tr>
+    <tr><td>Mode switch</td><td>User → Kernel</td><td>User → Kernel</td></tr>
+  </table></div>
+
+  <div class="iq-sec">
+    <div class="iq-head">📝 Important Questions</div>
+    <div class="iq"><span class="qn">Q1</span><span class="qt">What is a system call? Explain the step-by-step flow when write() is executed.</span>
+    <div class="ans"><strong>Ans:</strong> System call = user program's request to kernel for privileged service. write() flow: (1) user calls write(fd, buf, size) (2) trap instruction fires (3) CPU switches to kernel mode (4) kernel validates fd and permissions (5) kernel copies data from user buffer to kernel buffer (6) kernel writes to device (7) returns bytes written (8) CPU returns to user mode.</div></div>
+    <div class="iq"><span class="qn">Q2</span><span class="qt">List and explain 5 types of system calls with one example each.</span>
+    <div class="ans"><strong>Ans:</strong> (1) Process Control — fork() creates child process. (2) File Mgmt — open() opens a file returning fd. (3) Device Mgmt — ioctl() configures device. (4) Info Maintenance — getpid() returns PID. (5) Communication — pipe() creates IPC channel.</div></div>
+    <div class="iq"><span class="qn">Q3</span><span class="qt">Why can't a user program directly access hardware? What mechanism prevents it?</span>
+    <div class="ans"><strong>Ans:</strong> Direct access could corrupt OS data, other processes, or cause security breaches. Hardware protection uses dual-mode operation: user mode (restricted) and kernel mode (privileged). User programs must use system calls which cause traps — OS validates and executes the request safely.</div></div>
+    <div class="iq"><span class="qn">Q4</span><span class="qt">What is strace? What does it show?</span>
+    <div class="ans"><strong>Ans:</strong> strace is a Linux diagnostic tool that monitors interactions between a process and the kernel. It shows system calls made, their arguments, and results. Usage: <code>strace ls</code> shows every syscall made by ls. <code>strace -c ls</code> counts syscalls. Useful for debugging and security analysis.</div></div>
+    <div class="iq"><span class="qn">Q5</span><span class="qt">Why are applications OS-specific? What are the three solutions?</span>
+    <div class="ans"><strong>Ans:</strong> Each OS provides a unique set of system calls, so binaries compiled for one OS won't run on another. Solutions: (1) Interpreted language (Python, Ruby) — interpreter available on multiple OSes. (2) Virtual machine (Java JVM) — runs same bytecode everywhere. (3) Standard API/cross-platform compiler (POSIX) — compiler generates OS-specific binary.</div></div>
+  </div>
+</div>
+</div>
+
+<!-- ═══════════ UNIT II ═══════════ -->
+<div class="udiv d2" data-u="u2">
+  <div class="un">II</div>
+  <div><div class="uname">Process Management</div><div class="udet">Process Concepts · PCB · Context Switching · Threads · Scheduling Algorithms · IPC</div></div>
+</div>
+
+<div class="acc" data-u="u2">
+<div class="ach" onclick="tog(this)">
+  <div class="ati">🔄 Process States &amp; Process Control Block <span class="utag t2">Unit II</span></div>
+  <svg class="chv" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+</div>
+<div class="acb">
+  <div class="def c2">A <strong>Process</strong> = a program in execution (active). A program is passive (stored on disk). A process includes: Text (code), Data, Heap, Stack sections + Program Counter.</div>
+
+  <h3 class="c2">5 Process States (from slides)</h3>
+  <div class="flow">
+    <div class="fs">New</div><span class="fa">admit→</span><div class="fs">Ready</div><span class="fa">⇌dispatch/timeout</span><div class="fs">Running</div><span class="fa">→I/O wait→</span><div class="fs">Waiting</div>
+    <br style="flex-basis:100%"><span style="font-size:.72rem;color:var(--xs);padding-top:.3rem">Running → Terminated on exit | Blocked processes can be Suspended (swapped to disk by medium-term scheduler)</span>
+  </div>
+  <div class="tw"><table>
+    <tr><th>State</th><th>Description</th><th>Location</th></tr>
+    <tr><td>New</td><td>Process being created, PCB initialized, resident set not yet in memory</td><td>Disk / batch queue</td></tr>
+    <tr><td>Ready</td><td>Loaded in memory, waiting for CPU. All resources except CPU available.</td><td>Ready queue (RAM)</td></tr>
+    <tr><td>Running</td><td>Currently executing on CPU. Only ONE process running per CPU at a time.</td><td>CPU</td></tr>
+    <tr><td>Waiting/Blocked</td><td>Waiting for I/O completion, event, or signal. Cannot proceed.</td><td>I/O queue (RAM)</td></tr>
+    <tr><td>Terminated</td><td>Execution done. OS releases resources. PCB removed.</td><td>—</td></tr>
+  </table></div>
+  <p><strong>Suspended states:</strong> Suspended-Ready (swapped out, ready to run) and Suspended-Blocked (swapped out, still waiting for event). Medium-term scheduler does this to free RAM.</p>
+
+  <h3 class="c2">Process Control Block (PCB) — from slides</h3>
+  <div class="tw"><table>
+    <tr><th>Category</th><th>Field</th><th>Contents</th></tr>
+    <tr><td>Identification</td><td>PID / PPID / User ID</td><td>Unique process ID, parent ID, owner</td></tr>
+    <tr><td>Process State</td><td>State</td><td>New / Ready / Running / Waiting / Terminated</td></tr>
+    <tr><td>CPU Info</td><td>Program Counter</td><td>Address of NEXT instruction to execute</td></tr>
+    <tr><td>CPU Info</td><td>CPU Registers</td><td>All register values — saved/restored on context switch</td></tr>
+    <tr><td>CPU Info</td><td>Priority / Scheduling</td><td>Scheduling queue pointers, priority value</td></tr>
+    <tr><td>Memory</td><td>Base &amp; Limit registers</td><td>Memory boundaries; page/segment tables</td></tr>
+    <tr><td>I/O</td><td>Open files, devices</td><td>List of open files, allocated devices, pending I/O</td></tr>
+    <tr><td>Accounting</td><td>CPU time, limits</td><td>CPU time used, max time, creation time</td></tr>
+  </table></div>
+
+  <div class="iq-sec">
+    <div class="iq-head">📝 Important Questions</div>
+    <div class="iq"><span class="qn">Q1</span><span class="qt">Draw and explain the 5-state process diagram with all transitions.</span>
+    <div class="ans"><strong>Ans:</strong> New→Ready (admitted, loaded into RAM), Ready→Running (dispatched by CPU scheduler), Running→Waiting (I/O request), Waiting→Ready (I/O complete), Running→Ready (time quantum expired / preempted), Running→Terminated (process exits). Extended: Running/Ready→Suspended (swapped to disk by medium-term scheduler).</div></div>
+    <div class="iq"><span class="qn">Q2</span><span class="qt">What is a PCB? List all information stored in it.</span>
+    <div class="ans"><strong>Ans:</strong> PCB (Process Control Block) = kernel data structure storing all info about a process. Contains: PID/PPID, state, program counter, all CPU registers, priority, scheduling info, base/limit registers, page tables, list of open files, allocated devices, CPU time used, time limits. Used to save/restore process during context switch.</div></div>
+    <div class="iq"><span class="qn">Q3</span><span class="qt">What PCB fields change when a process moves from Running to Blocked state?</span>
+    <div class="ans"><strong>Ans:</strong> (from slides) State field: Running→Blocked. Program Counter: saved (address of next instruction). All CPU registers: saved to PCB. I/O status: updated (new I/O request added). Accounting info: CPU time used updated. PID does NOT change throughout a process's life.</div></div>
+    <div class="iq"><span class="qn">Q4</span><span class="qt">What is the difference between CPU-bound and I/O-bound processes?</span>
+    <div class="ans"><strong>Ans:</strong> CPU-bound: generates I/O requests infrequently, spends most time computing (scientific simulations, video encoding). I/O-bound: spends most time waiting for I/O, short CPU bursts (text editors, web servers). Long-term scheduler aims to maintain a balanced mix of both types for optimal system performance.</div></div>
+  </div>
+</div>
+</div>
+
+<div class="acc" data-u="u2">
+<div class="ach" onclick="tog(this)">
+  <div class="ati">🔀 Context Switching <span class="utag t2">Unit II</span></div>
+  <svg class="chv" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+</div>
+<div class="acb">
+  <div class="def c2"><strong>Context Switch</strong>: Saving the full CPU state of the currently running process into its PCB and loading the saved state of the next selected process from its PCB. The CPU then resumes the new process exactly where it left off.</div>
+
+  <h3 class="c2">Steps in Context Switch (from slides)</h3>
+  <ol class="steps">
+    <li>Hardware saves Program Counter, switches CPU to kernel mode (on interrupt/trap)</li>
+    <li>Assembly routine saves all CPU registers (full context) to current process's PCB</li>
+    <li>Assembly routine sets up kernel stack</li>
+    <li>OS service routine calls the scheduler</li>
+    <li>Scheduler selects next process from ready queue</li>
+    <li>Assembly routine loads saved PC and registers from next process's PCB</li>
+    <li>CPU resumes new process from where it stopped</li>
+  </ol>
+  <div class="warn">Context switching is <strong>pure overhead</strong> — no useful work done during the switch. The OS minimizes frequency and duration. Hardware with multiple register sets (e.g. Sun UltraSPARC) reduces cost significantly.</div>
+
+  <h3 class="c2">What Triggers a Context Switch?</h3>
+  <p>Timer interrupt (quantum expired) · I/O request (process blocks) · Higher priority process arrives · Process calls wait()/sleep() · System call completes · Process terminates</p>
+
+  <div class="iq-sec">
+    <div class="iq-head">📝 Important Questions</div>
+    <div class="iq"><span class="qn">Q1</span><span class="qt">What is a context switch? Why is it considered overhead?</span>
+    <div class="ans"><strong>Ans:</strong> Context switch = saving current process state + loading next process state into CPU. Overhead because: (1) during switch CPU does zero useful work (2) takes CPU time (3) cache gets flushed (cache miss penalty). Frequent context switches reduce CPU efficiency. Goal: minimize context switch frequency and duration.</div></div>
+    <div class="iq"><span class="qn">Q2</span><span class="qt">What information is saved and restored during a context switch?</span>
+    <div class="ans"><strong>Ans:</strong> Saved to PCB: Program Counter (address of next instruction), all CPU general-purpose registers, CPU status word, stack pointer, memory management info. All restored when the process next gets the CPU. This ensures process resumes from exactly the same point.</div></div>
+    <div class="iq"><span class="qn">Q3</span><span class="qt">How does context switching differ between processes vs threads?</span>
+    <div class="ans"><strong>Ans:</strong> Process context switch: expensive — saves/restores entire address space, PCB, MMU state, page tables, flushes TLB. Thread context switch: cheap — threads share address space, only need to save/restore PC, registers, and stack pointer. Thread switching ~10x faster than process switching.</div></div>
+  </div>
+</div>
+</div>
+
+<div class="acc" data-u="u2">
+<div class="ach" onclick="tog(this)">
+  <div class="ati">🧵 Threads, Processes &amp; User vs Kernel Level Threads <span class="utag t2">Unit II</span></div>
+  <svg class="chv" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+</div>
+<div class="acb">
+  <div class="def c2">A <strong>Thread</strong> = smallest unit of CPU execution within a process — also called a "lightweight process." Multiple threads within one process share code, data, and files but each has its own PC, registers, and stack.</div>
+
+  <h3 class="c2">Thread vs Process (from slides)</h3>
+  <div class="tw"><table>
+    <tr><th>Aspect</th><th>Process</th><th>Thread</th></tr>
+    <tr><td>Memory</td><td>Own separate address space</td><td>Shared address space (same process)</td></tr>
+    <tr><td>Communication</td><td>IPC required (pipes, sockets) — complex</td><td>Shared memory — simple and fast</td></tr>
+    <tr><td>Creation cost</td><td>Heavy — new address space allocated</td><td>Light — uses existing space</td></tr>
+    <tr><td>Context switch</td><td>Expensive (flush TLB, page tables)</td><td>Cheap (only PC, regs, stack)</td></tr>
+    <tr><td>Crash isolation</td><td>One process crash doesn't affect others</td><td>One thread crash kills entire process</td></tr>
+    <tr><td>Shares</td><td>Nothing by default</td><td>Code, data, heap, files</td></tr>
+    <tr><td>Private to each</td><td>Everything</td><td>PC, CPU registers, stack</td></tr>
+  </table></div>
+
+  <h3 class="c2">User-Level Threads vs Kernel-Level Threads (from slides)</h3>
+  <div class="tw"><table>
+    <tr><th>Feature</th><th>User-Level Threads (ULT)</th><th>Kernel-Level Threads (KLT)</th></tr>
+    <tr><td>Managed by</td><td>User-space thread library</td><td>OS Kernel</td></tr>
+    <tr><td>OS Awareness</td><td>❌ OS sees one process (unaware of threads)</td><td>✅ OS manages each thread individually</td></tr>
+    <tr><td>Context Switch</td><td>⚡ Very fast — no kernel call needed</td><td>🐢 Slower — kernel involvement</td></tr>
+    <tr><td>True Parallelism</td><td>❌ Cannot use multiple CPU cores</td><td>✅ Can run on multiple cores</td></tr>
+    <tr><td>Blocking I/O call</td><td>Blocks entire process (OS blocks process)</td><td>Blocks only that thread</td></tr>
+    <tr><td>Overhead</td><td>Low</td><td>Higher</td></tr>
+    <tr><td>Examples</td><td>POSIX pthreads (library-level)</td><td>Windows threads, Linux NPTL</td></tr>
+  </table></div>
+
+  <h3 class="c2">Multithreading Advantages (from slides)</h3>
+  <p>✅ Increased responsiveness &nbsp;|&nbsp; ✅ Resource sharing &nbsp;|&nbsp; ✅ Economy (less memory, faster create/destroy) &nbsp;|&nbsp; ✅ Scalability on multi-core</p>
+  <div class="eg"><div class="el">💡 Real Example from slides</div>
+    <p>Browser: thread 1 downloads page, thread 2 renders HTML, thread 3 handles user input — all sharing the same address space (DOM, cache). Word processor: thread reads keyboard, thread formats document, thread writes to disk.</p>
+  </div>
+
+  <div class="iq-sec">
+    <div class="iq-head">📝 Important Questions</div>
+    <div class="iq"><span class="qn">Q1</span><span class="qt">What is a thread? What does it share with its process vs what it keeps private?</span>
+    <div class="ans"><strong>Ans:</strong> Thread = lightweight unit of execution within a process. SHARES: code segment (text), data segment, heap, open files, global variables, child processes. PRIVATE: Program Counter, CPU registers, stack, stack pointer, state. Multiple threads in one process can execute concurrently.</div></div>
+    <div class="iq"><span class="qn">Q2</span><span class="qt">Compare ULT and KLT. What happens when a ULT makes a blocking I/O call?</span>
+    <div class="ans"><strong>Ans:</strong> ULT: managed by user library, OS unaware, fast switching, no true parallelism. KLT: OS manages, slower but real concurrency. When ULT makes blocking I/O: OS doesn't know about individual threads, so it blocks the ENTIRE PROCESS — all other threads in that process are also blocked. KLT: only the calling thread blocks.</div></div>
+    <div class="iq"><span class="qn">Q3</span><span class="qt">Why are threads preferred over processes for concurrent tasks in the same application?</span>
+    <div class="ans"><strong>Ans:</strong> (1) Faster to create and destroy. (2) Cheaper context switch. (3) Easier data sharing — shared address space. (4) Better multi-core utilization. (5) Less memory — no duplicate address space. (6) Lower IPC overhead — shared globals vs. pipes/sockets.</div></div>
+    <div class="iq"><span class="qn">Q4</span><span class="qt">What is a race condition? Give an example.</span>
+    <div class="ans"><strong>Ans:</strong> Race condition = result depends on non-deterministic execution order of concurrent threads/processes. Example: Two threads both execute count++ (global count=5). Thread 1 reads 5, Thread 2 reads 5, Thread 1 writes 6, Thread 2 writes 6. Final: count=6 instead of correct 7. Solution: synchronization (mutex/semaphore).</div></div>
+  </div>
+</div>
+</div>
+
+<div class="acc" data-u="u2">
+<div class="ach" onclick="tog(this)">
+  <div class="ati">📅 Schedulers — Short, Medium &amp; Long Term + Algorithms <span class="utag t2">Unit II</span></div>
+  <svg class="chv" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+</div>
+<div class="acb">
+  <h3 class="c2">Three Types of Schedulers (from slides)</h3>
+  <div class="tw"><table>
+    <tr><th>Scheduler</th><th>Also Called</th><th>Role</th><th>Frequency</th><th>Queue</th></tr>
+    <tr><td>Long-Term</td><td>Job Scheduler</td><td>Selects from job pool (disk), loads to RAM. Controls degree of multiprogramming. Balances CPU-bound and I/O-bound processes.</td><td>Rarely — seconds to minutes</td><td>Batch queue → Ready queue</td></tr>
+    <tr><td>Short-Term</td><td>CPU Scheduler / Dispatcher</td><td>Selects from Ready queue, assigns CPU. Performs context switch. Runs on EVERY process switch.</td><td>Very often — milliseconds</td><td>Ready queue → CPU</td></tr>
+    <tr><td>Medium-Term</td><td>Swapper</td><td>Swaps blocked/suspended processes to disk to free RAM. Swaps them back when ready queue is low. Supports time-sharing systems.</td><td>Moderate</td><td>RAM ↔ Disk (suspend states)</td></tr>
+  </table></div>
+
+  <h3 class="c2">Scheduling Criteria (Maximize / Minimize)</h3>
+  <div class="tw"><table>
+    <tr><th>Metric</th><th>Formula</th><th>Goal</th></tr>
+    <tr><td>CPU Utilization</td><td>% time CPU is busy</td><td>MAXIMIZE</td></tr>
+    <tr><td>Throughput</td><td>processes/unit time</td><td>MAXIMIZE</td></tr>
+    <tr><td>Turnaround Time (TAT)</td><td>TAT = Completion Time − Arrival Time</td><td>MINIMIZE</td></tr>
+    <tr><td>Waiting Time (WT)</td><td>WT = TAT − Burst Time</td><td>MINIMIZE</td></tr>
+    <tr><td>Response Time</td><td>Time from submission to first response</td><td>MINIMIZE</td></tr>
+  </table></div>
+
+  <h3 class="c2">Scheduling Algorithms</h3>
+  <div class="tw"><table>
+    <tr><th>Algorithm</th><th>Strategy</th><th>Preemptive?</th><th>Starvation?</th><th>Best for</th></tr>
+    <tr><td>FCFS</td><td>Service in arrival order (FIFO). Quantum=∞</td><td>No</td><td>No</td><td>Simple/batch</td></tr>
+    <tr><td>SJF (non-preemptive)</td><td>Shortest burst time first. Ties broken by FCFS</td><td>No</td><td>Yes (long jobs)</td><td>Batch, min avg WT</td></tr>
+    <tr><td>SRTF (preemptive SJF)</td><td>Shortest remaining time. New arrival can preempt</td><td>Yes</td><td>Yes</td><td>Optimal avg WT</td></tr>
+    <tr><td>Round Robin (RR)</td><td>Each process gets time quantum cyclically</td><td>Yes</td><td>No</td><td>Time-sharing</td></tr>
+    <tr><td>Priority</td><td>Highest priority runs first. Aging fixes starvation</td><td>Both</td><td>Yes (low priority)</td><td>Real-time</td></tr>
+  </table></div>
+
+  <h3 class="c2">Solved FCFS Example (from slides)</h3>
+  <div class="eg"><div class="el">🧮 FCFS Numerical</div>
+    <p>P1(AT=0,BT=5), P2(AT=1,BT=3), P3(AT=2,BT=8), P4(AT=3,BT=6). Order: P1→P2→P3→P4</p>
+    <p>CT: P1=5, P2=8, P3=16, P4=22</p>
+    <p>TAT: P1=5-0=5, P2=8-1=7, P3=16-2=14, P4=22-3=19 → Avg TAT = (5+7+14+19)/4 = <strong>11.25</strong></p>
+    <p>WT: P1=0, P2=4, P3=6, P4=13 → Avg WT = (0+4+6+13)/4 = <strong>5.75</strong></p>
+  </div>
+
+  <h3 class="c2">Round Robin Example (from slides, Q=4)</h3>
+  <div class="eg"><div class="el">🧮 RR with Quantum=4</div>
+    <p>P1(BT=8), P2(BT=12) both arrive at time 0</p>
+    <p>Timeline: P1[0-4] → P2[4-8] → P1[8-12] → P2[12-20]</p>
+    <p>P1 CT=12, P2 CT=20. Avg TAT=(12+20)/2=<strong>16</strong>. Avg WT=(4+8)/2=<strong>6</strong></p>
+    <p>Compare to non-preemptive: Avg TAT=14, Avg WT=4. RR gives better response but higher avg WT.</p>
+  </div>
+
+  <div class="iq-sec">
+    <div class="iq-head">📝 Important Questions</div>
+    <div class="iq"><span class="qn">Q1</span><span class="qt">Differentiate short-term, medium-term, and long-term schedulers.</span>
+    <div class="ans"><strong>Ans:</strong> Long-term (job scheduler): picks from disk batch queue, loads to RAM, runs rarely, controls multiprogramming degree. Short-term (CPU scheduler): picks from ready queue, assigns CPU, runs every few ms — most critical and frequent. Medium-term (swapper): swaps processes between RAM and disk, balances memory usage.</div></div>
+    <div class="iq"><span class="qn">Q2</span><span class="qt">Given: P1(AT=0,BT=8), P2(AT=1,BT=4), P3(AT=2,BT=2). Calculate avg WT using SJF non-preemptive.</span>
+    <div class="ans"><strong>Ans:</strong> At t=0: only P1 ready → P1 runs (0–8). At t=8: P2(BT=4) and P3(BT=2) both ready → P3 runs first (shorter). P3: 8–10, P2: 10–14. WT: P1=0, P2=10-1-4=9? Let's recalc: P2 WT= start_time − AT = 10-1=9, P3 WT=8-2=6. Avg WT=(0+9+6)/3 = <strong>5</strong></div></div>
+    <div class="iq"><span class="qn">Q3</span><span class="qt">What is the effect of time quantum size in Round Robin?</span>
+    <div class="ans"><strong>Ans:</strong> Very small quantum → processes seem to run in parallel (processor sharing), but high context switch overhead, higher TAT. Very large quantum → degenerates to FCFS. Optimal: slightly larger than average CPU burst (~10–100ms). From slides: reducing Q from 4 to 3 increases TAT and WT but improves responsiveness.</div></div>
+    <div class="iq"><span class="qn">Q4</span><span class="qt">What is starvation? How does aging solve it?</span>
+    <div class="ans"><strong>Ans:</strong> Starvation = a low-priority process waits indefinitely because higher-priority processes keep arriving. Aging = gradually increase the priority of waiting processes over time, so eventually even lowest-priority process gets CPU. This bounds the waiting time.</div></div>
+    <div class="iq"><span class="qn">Q5</span><span class="qt">What is preemptive vs non-preemptive scheduling?</span>
+    <div class="ans"><strong>Ans:</strong> Non-preemptive: once CPU given to process, it runs until it voluntarily releases CPU (finishes or blocks). Examples: FCFS, SJF. Preemptive: OS can forcibly remove process from CPU (timer expiry or higher priority arrives). Examples: RR, SRTF. Preemptive: better response time but more context switch overhead.</div></div>
+  </div>
+</div>
+</div>
+
+<!-- ═══════════ UNIT III ═══════════ -->
+<div class="udiv d3" data-u="u3">
+  <div class="un">III</div>
+  <div><div class="uname">Synchronization &amp; Deadlocks</div><div class="udet">Critical Section · Mutex Locks · Semaphores · Bounded Buffer · Deadlock · Banker's Algorithm</div></div>
+</div>
+
+<div class="acc" data-u="u3">
+<div class="ach" onclick="tog(this)">
+  <div class="ati">🔒 Critical Section &amp; Mutex Locks <span class="utag t3">Unit III</span></div>
+  <svg class="chv" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+</div>
+<div class="acb">
+  <div class="def c3">A <strong>Critical Section</strong> is a code segment where shared resources (variables, files, databases) are accessed. Only ONE process may execute in its CS at a time to prevent inconsistency.</div>
+
+  <h3 class="c3">3 Requirements for a Valid CS Solution (from slides)</h3>
+  <ol class="steps">
+    <li><strong>Mutual Exclusion:</strong> At most one process in CS at any time</li>
+    <li><strong>Progress:</strong> If no process is in CS and one wants to enter, it must be allowed. No indefinite blocking (no deadlock)</li>
+    <li><strong>Bounded Waiting:</strong> A process cannot be made to wait forever — no starvation. Finite upper bound on wait time</li>
+  </ol>
+
+  <h3 class="c3">Structure of a Process Using CS</h3>
+  <pre><span class="kw">do</span> {
+    <span class="cm">// Entry section — negotiate to enter CS</span>
+    <span class="fn">acquire_lock</span>();
+    
+    <span class="cm">// CRITICAL SECTION — access shared resource</span>
+    
+    <span class="cm">// Exit section — release CS</span>
+    <span class="fn">release_lock</span>();
+    
+    <span class="cm">// Remainder section</span>
+} <span class="kw">while</span> (<span class="nu">true</span>);</pre>
+
+  <h3 class="c3">Mutex Lock (from slides)</h3>
+  <pre><span class="cm">// Mutex has one boolean: available</span>
+<span class="kw">boolean</span> available = <span class="nu">true</span>;
+
+<span class="fn">acquire</span>(): 
+    <span class="kw">while</span> (!available) nop; <span class="cm">// BUSY WAIT (spinlock)</span>
+    available = <span class="nu">false</span>;    <span class="cm">// lock acquired</span>
+
+<span class="fn">release</span>(): 
+    available = <span class="nu">true</span>;    <span class="cm">// lock released</span>
+
+<span class="cm">// Usage — protects CS from race conditions</span>
+<span class="fn">acquire</span>(); <span class="cm">// enter CS</span>
+<span class="cm">/* critical section */</span>
+<span class="fn">release</span>(); <span class="cm">// exit CS</span></pre>
+  <div class="warn"><strong>Busy Waiting (Spinlock):</strong> Process loops continuously checking the lock, wasting CPU cycles. Problem in real multiprogramming — CPU can't be used productively. Acceptable ONLY on multiprocessors when wait time is very short (microseconds).</div>
+
+  <div class="iq-sec">
+    <div class="iq-head">📝 Important Questions</div>
+    <div class="iq"><span class="qn">Q1</span><span class="qt">What is the critical section problem? State the three requirements a solution must satisfy.</span>
+    <div class="ans"><strong>Ans:</strong> CS problem = ensuring safe concurrent access to shared resources among multiple processes. Three requirements: (1) Mutual Exclusion: only one process in CS. (2) Progress: if CS is free and processes want to enter, some must be allowed without delay. (3) Bounded Waiting: a process waiting to enter CS gets in within finite time — no starvation.</div></div>
+    <div class="iq"><span class="qn">Q2</span><span class="qt">What is busy waiting? When is it acceptable?</span>
+    <div class="ans"><strong>Ans:</strong> Busy waiting = process continuously loops checking a condition (spinlock), consuming CPU without doing useful work. Problem: wastes CPU on uniprocessors. Acceptable: on multiprocessors when expected wait time is very short (microseconds) — putting process to sleep and waking it up takes longer than the wait itself.</div></div>
+    <div class="iq"><span class="qn">Q3</span><span class="qt">What is a monitor? How does it differ from semaphores?</span>
+    <div class="ans"><strong>Ans:</strong> Monitor = high-level synchronization construct that automatically ensures mutual exclusion — only one process active inside monitor at a time. Programmer doesn't need to explicitly call lock/unlock. Semaphores are low-level; programmer must correctly sequence wait/signal calls (wrong order → deadlock). Monitors prevent programming errors by design.</div></div>
+  </div>
+</div>
+</div>
+
+<div class="acc" data-u="u3">
+<div class="ach" onclick="tog(this)">
+  <div class="ati">🚦 Semaphores &amp; Process Synchronization <span class="utag t3">Unit III</span></div>
+  <svg class="chv" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+</div>
+<div class="acb">
+  <div class="def c3">A <strong>Semaphore</strong> = integer variable accessed ONLY via two atomic operations: <code>wait(S)</code> [P — acquire] and <code>signal(S)</code> [V — release]. Proposed by Dijkstra. Both must be atomic (indivisible).</div>
+
+  <h3 class="c3">Operations (from slides)</h3>
+  <pre><span class="fn">wait</span>(S):   <span class="kw">while</span> (S &lt;= <span class="nu">0</span>) nop;  <span class="cm">// block if unavailable</span>
+           S = S - <span class="nu">1</span>;          <span class="cm">// acquire — decrement</span>
+
+<span class="fn">signal</span>(S): S = S + <span class="nu">1</span>;          <span class="cm">// release — increment</span>
+
+<span class="cm">// Queue-based (better): instead of busy wait, suspend process</span>
+<span class="fn">wait</span>(S):   <span class="kw">if</span> (S &lt;= <span class="nu">0</span>) suspend_caller();
+           S = S - <span class="nu">1</span>;
+<span class="fn">signal</span>(S): S = S + <span class="nu">1</span>;
+           <span class="kw">if</span> (queue not empty) resume_one_process();</pre>
+
+  <h3 class="c3">Binary vs Counting Semaphore (from slides)</h3>
+  <div class="tw"><table>
+    <tr><th>Type</th><th>Values</th><th>Init value</th><th>Use</th></tr>
+    <tr><td>Binary Semaphore</td><td>0 or 1 only</td><td>1 (free) or 0 (busy)</td><td>Mutual exclusion (like mutex). Max 1 process in CS.</td></tr>
+    <tr><td>Counting Semaphore</td><td>0 to N</td><td>N (number of resources)</td><td>Control N identical resources. N processes can access simultaneously.</td></tr>
+  </table></div>
+
+  <h3 class="c3">Use 1: Protecting Critical Section</h3>
+  <pre>Semaphore use = <span class="nu">1</span>;   <span class="cm">// init to 1 = one process allowed</span>
+
+<span class="cm">// Both P1 and P2 follow this pattern:</span>
+<span class="kw">while</span> (<span class="nu">true</span>) {
+    <span class="fn">wait</span>(use);     <span class="cm">// P — use becomes 0 (locked)</span>
+    <span class="cm">/* CRITICAL SECTION */</span>
+    <span class="fn">signal</span>(use);   <span class="cm">// V — use becomes 1 (unlocked)</span>
+}</pre>
+
+  <h3 class="c3">Use 2: Synchronizing Execution Order (from slides)</h3>
+  <pre>Semaphore sync = <span class="nu">0</span>;  <span class="cm">// init 0 so P2 waits</span>
+
+P1: execute_s1();
+    <span class="fn">signal</span>(sync);  <span class="cm">// S1 done, unblock P2</span>
+
+P2: <span class="fn">wait</span>(sync);   <span class="cm">// blocks until P1 signals</span>
+    execute_s2();  <span class="cm">// guaranteed S1 ran first</span></pre>
+
+  <h3 class="c3">Use 3: Bounded Buffer — Producer-Consumer (from slides)</h3>
+  <pre>Semaphore empty = N;  <span class="cm">// N empty slots initially</span>
+Semaphore full  = <span class="nu">0</span>;  <span class="cm">// 0 full slots initially</span>
+Semaphore mutex = <span class="nu">1</span>;  <span class="cm">// mutual exclusion on buffer</span>
+
+<span class="cm">// PRODUCER</span>
+<span class="kw">do</span> {
+    produce_item();
+    <span class="fn">wait</span>(empty);    <span class="cm">// wait if no empty slot</span>
+    <span class="fn">wait</span>(mutex);    <span class="cm">// enter critical section</span>
+    add_to_buffer();
+    <span class="fn">signal</span>(mutex);  <span class="cm">// exit critical section</span>
+    <span class="fn">signal</span>(full);   <span class="cm">// notify consumer: item available</span>
+} <span class="kw">while</span>(<span class="nu">true</span>);
+
+<span class="cm">// CONSUMER</span>
+<span class="kw">do</span> {
+    <span class="fn">wait</span>(full);     <span class="cm">// wait if buffer empty</span>
+    <span class="fn">wait</span>(mutex);    <span class="cm">// enter critical section</span>
+    remove_from_buffer();
+    <span class="fn">signal</span>(mutex);  <span class="cm">// exit critical section</span>
+    <span class="fn">signal</span>(empty);  <span class="cm">// notify producer: space available</span>
+    consume_item();
+} <span class="kw">while</span>(<span class="nu">true</span>);</pre>
+  <div class="warn"><strong>Order matters!</strong> If producer calls wait(mutex) BEFORE wait(empty) when buffer is full → deadlock. Producer holds mutex but can't proceed. Consumer can't get mutex. Always acquire resource semaphore (empty/full) BEFORE mutex.</div>
+
+  <div class="iq-sec">
+    <div class="iq-head">📝 Important Questions</div>
+    <div class="iq"><span class="qn">Q1</span><span class="qt">What is a semaphore? Explain wait() and signal() with an example. Why must they be atomic?</span>
+    <div class="ans"><strong>Ans:</strong> Semaphore = integer synchronization variable. wait(S): decrements S; blocks if S≤0. signal(S): increments S; unblocks a waiting process. Example: mutex=1. Process A: wait(mutex)→enters CS (mutex=0). Process B: wait(mutex)→blocks (mutex=0). A calls signal(mutex): mutex=1. B unblocks. Atomicity essential — interruption between check and decrement would allow two processes into CS simultaneously.</div></div>
+    <div class="iq"><span class="qn">Q2</span><span class="qt">Explain the bounded buffer (producer-consumer) problem and its semaphore solution. Give initialization values.</span>
+    <div class="ans"><strong>Ans:</strong> Problem: Producer adds to buffer, Consumer takes from buffer. Neither must access empty/full buffer simultaneously. Solution: empty=N (empty slots available), full=0 (full slots), mutex=1 (CS protection). Producer: wait(empty)→wait(mutex)→add→signal(mutex)→signal(full). Consumer: wait(full)→wait(mutex)→remove→signal(mutex)→signal(empty). Three semaphores ensure correctness.</div></div>
+    <div class="iq"><span class="qn">Q3</span><span class="qt">P1 must run S1 before P2 runs S2. Implement using semaphores.</span>
+    <div class="ans"><strong>Ans:</strong> Initialize semaphore sync=0 (globally accessible to both). P1: execute S1; signal(sync). P2: wait(sync); execute S2. Since sync=0 initially, P2 blocks at wait until P1 completes S1 and calls signal(sync). This guarantees S2 always executes after S1 regardless of which process starts first.</div></div>
+    <div class="iq"><span class="qn">Q4</span><span class="qt">What is the Reader-Writers problem? How do semaphores help?</span>
+    <div class="ans"><strong>Ans:</strong> Multiple readers can access DB simultaneously. But a writer needs exclusive access — no reader should be accessing when writer writes. Problem: continuous readers can starve writers. Semaphore solution: once a writer is waiting, new readers must queue behind writer, allowing existing readers to finish. Writer then gets exclusive access.</div></div>
+    <div class="iq"><span class="qn">Q5</span><span class="qt">What is the Dining Philosophers problem? What causes deadlock in the naive solution?</span>
+    <div class="ans"><strong>Ans:</strong> 5 philosophers, 5 chopsticks (one between each pair). To eat, a philosopher needs both adjacent chopsticks. Deadlock: if all philosophers simultaneously pick up their left chopstick, each holds one and waits for right — circular wait, nobody can eat. Solution: Chandy-Misra algorithm (chopsticks are dirty/clean) breaks the cycle without a central authority.</div></div>
+  </div>
+</div>
+</div>
+
+<div class="acc" data-u="u3">
+<div class="ach" onclick="tog(this)">
+  <div class="ati">💀 Deadlock — Conditions, Prevention &amp; Avoidance <span class="utag t3">Unit III</span></div>
+  <svg class="chv" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+</div>
+<div class="acb">
+  <div class="def c3"><strong>Deadlock</strong>: Each process in a set is waiting for a resource held by another process in the same set — forming a circular chain. No process can proceed. System freezes.</div>
+
+  <h3 class="c3">4 Coffman Conditions — ALL must hold (from slides)</h3>
+  <ol class="steps">
+    <li><strong>Mutual Exclusion:</strong> At least one resource is non-shareable (e.g. pen)</li>
+    <li><strong>Hold &amp; Wait:</strong> A process holds ≥1 resource while waiting for more (Student A holds pen, waits for paper)</li>
+    <li><strong>No Preemption:</strong> Resources released only voluntarily — cannot be forcibly taken (can't snatch pen)</li>
+    <li><strong>Circular Wait:</strong> P1 waits for P2's resource, P2 waits for P3's … Pn waits for P1's (A waits for B's paper, B waits for A's pen)</li>
+  </ol>
+
+  <h3 class="c3">4 Methods for Handling Deadlocks (from slides)</h3>
+  <div class="tw"><table>
+    <tr><th>Method</th><th>Strategy</th><th>Used In</th></tr>
+    <tr><td>1. Ignorance</td><td>Pretend it never happens. User reboots. Ostrich Algorithm.</td><td>Windows, Linux, macOS</td></tr>
+    <tr><td>2. Prevention</td><td>Negate one of 4 conditions at design time (restrictive)</td><td>Embedded/safety-critical</td></tr>
+    <tr><td>3. Avoidance</td><td>Banker's algorithm — grant only if safe state maintained (needs max resource declarations)</td><td>Systems with known max needs</td></tr>
+    <tr><td>4. Detection &amp; Recovery</td><td>Allow deadlock. Detect via Resource Allocation Graph. Kill process or preempt resource.</td><td>Databases, DBMS</td></tr>
+  </table></div>
+
+  <h3 class="c3">Deadlock Prevention — Negate Each Condition</h3>
+  <p><strong>Negate ME:</strong> Make resources shareable (read-only files). <strong>Negate H&amp;W:</strong> Request all resources at once before starting. <strong>Allow Preemption:</strong> If process can't get resource, release what it holds and retry. <strong>Negate Circular Wait:</strong> Impose global ordering on resources — always request in increasing order.</p>
+  <div class="eg"><div class="el">Example: Resource Ordering (from slides)</div>
+    <p>R1=Printer, R2=Scanner. Without ordering: A holds R1 waits R2, B holds R2 waits R1 → deadlock. With ordering (must request R1 before R2): both try R1 first → B waits → A gets both, finishes, releases → B proceeds. No deadlock!</p>
+  </div>
+
+  <div class="iq-sec">
+    <div class="iq-head">📝 Important Questions</div>
+    <div class="iq"><span class="qn">Q1</span><span class="qt">State and explain the four necessary conditions for deadlock. Give the pen/paper example.</span>
+    <div class="ans"><strong>Ans:</strong> (1) ME: pen is non-shareable. (2) H&W: Student A holds pen, waits for paper. Student B holds paper, waits for pen. (3) No Preemption: neither snatches resource. (4) Circular Wait: A→needs B's paper→B→needs A's pen→A. All 4 hold simultaneously → deadlock.</div></div>
+    <div class="iq"><span class="qn">Q2</span><span class="qt">Explain deadlock prevention. How does resource ordering prevent circular wait?</span>
+    <div class="ans"><strong>Ans:</strong> Assign unique numbers to all resource types. Processes must always request resources in strictly increasing order. This makes circular wait impossible: if every process requests R1 before R2 before R3, no process can hold R2 while waiting for R1 — breaks the cycle by design.</div></div>
+    <div class="iq"><span class="qn">Q3</span><span class="qt">Differentiate deadlock prevention, avoidance, and detection.</span>
+    <div class="ans"><strong>Ans:</strong> Prevention: eliminates ≥1 Coffman condition at design — very restrictive, simple. Avoidance: runtime check using Banker's — grants request only if safe state maintained; needs max resource declarations in advance. Detection: allows deadlock to occur, periodically checks for it via RAG or algorithm, then recovers by killing processes or preempting resources.</div></div>
+    <div class="iq"><span class="qn">Q4</span><span class="qt">What is a safe state? What is an unsafe state? Are they the same as deadlocked?</span>
+    <div class="ans"><strong>Ans:</strong> Safe state = exists a safe sequence — all processes can finish using available + future released resources. Unsafe state = no safe sequence exists, but NOT necessarily in deadlock yet. Deadlocked = some processes permanently blocked. Unsafe is a risk zone: might or might not lead to deadlock. Avoidance keeps system in safe state always.</div></div>
+  </div>
+</div>
+</div>
+
+<div class="acc" data-u="u3">
+<div class="ach" onclick="tog(this)">
+  <div class="ati">🏦 Banker's Algorithm — Fully Solved Examples <span class="utag t3">Unit III</span></div>
+  <svg class="chv" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+</div>
+<div class="acb">
+  <div class="def c3"><strong>Banker's Algorithm</strong> = deadlock avoidance for multiple resource instances. Key formula: <strong style="color:#fcd34d">Need = Max − Allocation</strong>. Checks if granting a request keeps system in safe state.</div>
+
+  <h3 class="c3">Data Structures (from slides)</h3>
+  <div class="tw"><table>
+    <tr><th>Structure</th><th>Size</th><th>Meaning</th></tr>
+    <tr><td>Available[m]</td><td>1×m vector</td><td>Available instances of each resource type</td></tr>
+    <tr><td>Max[n][m]</td><td>n×m matrix</td><td>Maximum demand of each process for each resource</td></tr>
+    <tr><td>Allocation[n][m]</td><td>n×m matrix</td><td>Currently allocated to each process</td></tr>
+    <tr><td>Need[n][m]</td><td>n×m matrix</td><td>Need = Max − Allocation (remaining resource need)</td></tr>
+  </table></div>
+
+  <h3 class="c3">Safety Algorithm (4 Steps)</h3>
+  <ol class="steps">
+    <li>Set Work = Available; Finish[i] = false for all i</li>
+    <li>Find process i where: Finish[i] = false AND Need[i] ≤ Work</li>
+    <li>Work = Work + Allocation[i]; Finish[i] = true; add i to safe sequence. Go to step 2</li>
+    <li>If all Finish[i] = true → SAFE STATE ✅ else → UNSAFE ❌</li>
+  </ol>
+
+  <h3 class="c3">Solved Example 1 (from slides) — 5 processes, 3 resources (A=10, B=5, C=7)</h3>
+  <div class="tw"><table>
+    <tr><th>Process</th><th>Alloc (A B C)</th><th>Max (A B C)</th><th>Need = Max−Alloc</th></tr>
+    <tr><td>P1</td><td>0 1 0</td><td>7 5 3</td><td>7 4 3</td></tr>
+    <tr><td>P2</td><td>2 0 0</td><td>3 2 2</td><td>1 2 2</td></tr>
+    <tr><td>P3</td><td>3 0 2</td><td>9 0 2</td><td>6 0 0</td></tr>
+    <tr><td>P4</td><td>2 1 1</td><td>4 2 2</td><td>2 1 1</td></tr>
+    <tr><td>P5</td><td>0 0 2</td><td>5 3 3</td><td>5 3 1</td></tr>
+  </table></div>
+  <p>Sum of Allocation = (7,2,5). Available = (10,5,7)−(7,2,5) = <strong>[3,3,2]</strong></p>
+  <div class="eg"><div class="el">🧮 Safety Check — Finding Safe Sequence</div>
+    <p>Work=[3,3,2]. P2 need[1,2,2]≤[3,3,2] ✅ → Work=[3,3,2]+[2,0,0]=[5,3,2]</p>
+    <p>Work=[5,3,2]. P4 need[2,1,1]≤[5,3,2] ✅ → Work=[5,3,2]+[2,1,1]=[7,4,3]</p>
+    <p>Work=[7,4,3]. P5 need[5,3,1]≤[7,4,3] ✅ → Work=[7,4,3]+[0,0,2]=[7,4,5]</p>
+    <p>Work=[7,4,5]. P1 need[7,4,3]≤[7,4,5] ✅ → Work=[7,4,5]+[0,1,0]=[7,5,5]</p>
+    <p>Work=[7,5,5]. P3 need[6,0,0]≤[7,5,5] ✅ → Work=[7,5,5]+[3,0,2]=[10,5,7]</p>
+    <p><strong>Safe Sequence: P2 → P4 → P5 → P1 → P3 ✅ System is SAFE</strong></p>
+  </div>
+
+  <h3 class="c3">Solved Example 2 (from slides) — Available=[2,1,0]</h3>
+  <div class="tw"><table>
+    <tr><th>Process</th><th>Alloc (A B C)</th><th>Max (A B C)</th><th>Need</th></tr>
+    <tr><td>P0</td><td>1 1 2</td><td>4 3 3</td><td>3 2 1</td></tr>
+    <tr><td>P1</td><td>2 1 2</td><td>3 2 2</td><td>1 1 0</td></tr>
+    <tr><td>P2</td><td>4 0 1</td><td>9 0 2</td><td>5 0 1</td></tr>
+    <tr><td>P3</td><td>0 2 0</td><td>7 5 3</td><td>7 3 3</td></tr>
+    <tr><td>P4</td><td>1 1 2</td><td>1 1 2</td><td>0 0 0</td></tr>
+  </table></div>
+  <div class="eg"><div class="el">🧮 Safety Check</div>
+    <p>Work=[2,1,0]. P4 need[0,0,0]≤[2,1,0] ✅ → Work=[2,1,0]+[1,1,2]=[3,2,2]</p>
+    <p>P1 need[1,1,0]≤[3,2,2] ✅ → Work=[3,2,2]+[2,1,2]=[5,3,4]</p>
+    <p>P0 need[3,2,1]≤[5,3,4] ✅ → Work=[5,3,4]+[1,1,2]=[6,4,6]</p>
+    <p>P2 need[5,0,1]≤[6,4,6] ✅ → Work=[6,4,6]+[4,0,1]=[10,4,7]</p>
+    <p>P3 need[7,3,3]≤[10,4,7] ✅ → Safe Sequence: <strong>P4→P1→P0→P2→P3 ✅</strong></p>
+  </div>
+
+  <div class="iq-sec">
+    <div class="iq-head">📝 Important Questions</div>
+    <div class="iq"><span class="qn">Q1</span><span class="qt">Explain Banker's Algorithm. What is a safe sequence?</span>
+    <div class="ans"><strong>Ans:</strong> Banker's checks if granting a resource request keeps system in safe state. Safe sequence = ordering P1,P2...Pn where each Pi's remaining Need can be satisfied by Available + all Pj allocations where j&lt;i (processes before Pi have finished). If safe sequence exists → safe state → grant request. Otherwise make process wait.</div></div>
+    <div class="iq"><span class="qn">Q2</span><span class="qt">Why is Banker's Algorithm not used in practice despite being correct?</span>
+    <div class="ans"><strong>Ans:</strong> (1) Requires each process to declare maximum resource needs upfront — unknown in real systems. (2) Number of processes and resources must be fixed — not true in dynamic systems. (3) Processes rarely know max needs in advance. (4) High computational overhead (O(n²m)) for every request. (5) Resources may not be easily enumerated.</div></div>
+    <div class="iq"><span class="qn">Q3</span><span class="qt">Given Allocation, Max matrices and Available, find Need matrix and safe sequence. (Practice format)</span>
+    <div class="ans"><strong>Approach:</strong> Step 1: Need[i][j] = Max[i][j] − Allocation[i][j] for every cell. Step 2: Run safety algorithm: Set Work=Available, all Finish=false. Find process with Need≤Work, add its Allocation to Work, mark Finish=true. Repeat. If all finish → safe, output sequence. Else → unsafe.</div></div>
+  </div>
+</div>
+</div>
+
+<!-- ═══════════ UNIT IV ═══════════ -->
+<div class="udiv d4" data-u="u4">
+  <div class="un">IV</div>
+  <div><div class="uname">Memory Management</div><div class="udet">Paging · Virtual Memory · Page Replacement · Belady's Anomaly · Fragmentation · Thrashing</div></div>
+</div>
+
+<div class="acc" data-u="u4">
+<div class="ach" onclick="tog(this)">
+  <div class="ati">🧠 Memory Management — Paging, Fragmentation &amp; Virtual Memory <span class="utag t4">Unit IV</span></div>
+  <svg class="chv" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+</div>
+<div class="acb">
+  <div class="def c4"><strong>Paging</strong> divides logical memory into fixed-size <em>pages</em> and physical memory into same-size <em>frames</em>. OS maintains a page table per process mapping logical pages → physical frames. Eliminates external fragmentation.</div>
+
+  <h3 class="c4">Internal vs External Fragmentation (from slides)</h3>
+  <div class="tw"><table>
+    <tr><th>Type</th><th>Definition (from slides)</th><th>Caused By</th><th>Solution</th></tr>
+    <tr><td>Internal Fragmentation</td><td>Wasted space inside a partition because block allocated is larger than needed</td><td>Fixed-size partitions / paging</td><td>Smaller page sizes</td></tr>
+    <tr><td>External Fragmentation</td><td>Enough total free memory exists but it is non-contiguous and cannot satisfy a request</td><td>Variable-size partitions (dynamic allocation)</td><td>Compaction / Paging / Segmentation</td></tr>
+  </table></div>
+
+  <h3 class="c4">Memory Allocation Strategies (from slides)</h3>
+  <div class="tw"><table>
+    <tr><th>Strategy</th><th>How</th><th>Result</th></tr>
+    <tr><td>First Fit</td><td>Allocate first free block large enough</td><td>Fast, moderate fragmentation</td></tr>
+    <tr><td>Best Fit</td><td>Allocate smallest block that is large enough</td><td>Most space-efficient, slow search</td></tr>
+    <tr><td>Worst Fit</td><td>Allocate largest available block</td><td>Leaves largest remnant</td></tr>
+  </table></div>
+  <p>Example: Blocks = [100, 200, 300, 400]. Process needs 250. First fit → 300, Best fit → 300, Worst fit → 400.</p>
+
+  <h3 class="c4">Virtual Memory &amp; Demand Paging (from slides)</h3>
+  <p><strong>Virtual Memory</strong>: Process can use more memory than physically available. Disk used as extension of RAM. OS creates illusion of large address space.</p>
+  <p><strong>Demand Paging</strong>: Pages loaded into RAM only when accessed. Steps: (1) Program on disk (2) OS creates process, allocates RAM (3) Partial loading (4) Page fault fetches missing pages (5) OS manages RAM continuously.</p>
+  <p><strong>Thrashing (from slides)</strong>: Page faults increase due to too many processes in memory. CPU spends time swapping pages in/out rather than executing — CPU utilization drops drastically. Solution: reduce degree of multiprogramming.</p>
+
+  <div class="iq-sec">
+    <div class="iq-head">📝 Important Questions</div>
+    <div class="iq"><span class="qn">Q1</span><span class="qt">What is paging? How does it eliminate external fragmentation?</span>
+    <div class="ans"><strong>Ans:</strong> Paging divides process into fixed pages and memory into fixed frames. Any frame can hold any page — no need for contiguous allocation. External fragmentation eliminated since every free frame is usable. Internal fragmentation still possible — last page may not fully fill its frame.</div></div>
+    <div class="iq"><span class="qn">Q2</span><span class="qt">Describe the steps taken by OS when a page fault occurs.</span>
+    <div class="ans"><strong>Ans:</strong> (1) MMU generates page fault exception (2) OS saves current process state (3) OS finds required page on disk (4) If RAM full → page replacement algorithm selects victim page (5) If victim is dirty, write to disk (6) Load required page from disk to frame (7) Update page table entry (8) Process moved back to ready state (9) Instruction re-executed from same point.</div></div>
+    <div class="iq"><span class="qn">Q3</span><span class="qt">What is thrashing? What causes it and how is it prevented?</span>
+    <div class="ans"><strong>Ans:</strong> Thrashing = CPU spends most time swapping pages (page faults) rather than executing. Cause: too many processes competing for limited frames — each keeps evicting the other's pages. Prevention: (1) Reduce degree of multiprogramming (2) Use Working Set model (3) Page fault frequency control (4) Medium-term scheduler swaps out some processes.</div></div>
+    <div class="iq"><span class="qn">Q4</span><span class="qt">Differentiate internal and external fragmentation with examples.</span>
+    <div class="ans"><strong>Ans:</strong> Internal fragmentation: fixed partitions of 8MB each. Process needs 5MB → wastes 3MB inside partition. Caused by fixed allocation. External fragmentation: 3 free blocks of 5MB each (total 15MB), but process needs 12MB contiguous — can't fit even though enough total. Caused by variable allocation over time.</div></div>
+  </div>
+</div>
+</div>
+
+<div class="acc" data-u="u4">
+<div class="ach" onclick="tog(this)">
+  <div class="ati">📄 Page Replacement Algorithms + Belady's Anomaly — Solved <span class="utag t4">Unit IV</span></div>
+  <svg class="chv" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+</div>
+<div class="acb">
+  <div class="tw"><table>
+    <tr><th>Algorithm</th><th>Strategy</th><th>Belady's Anomaly?</th><th>Practical?</th></tr>
+    <tr><td>FIFO</td><td>Replace the page that has been in memory the longest</td><td>✅ YES — suffers</td><td>Yes, simple</td></tr>
+    <tr><td>LRU</td><td>Replace the page least recently used (longest time idle)</td><td>❌ No (stack property)</td><td>Yes, good</td></tr>
+    <tr><td>Optimal (OPT)</td><td>Replace page not used for the longest time in future</td><td>❌ No (stack property)</td><td>No — needs future knowledge</td></tr>
+    <tr><td>LFU</td><td>Replace least frequently used page</td><td>❌ No</td><td>Yes</td></tr>
+  </table></div>
+
+  <h3 class="c4">Belady's Anomaly (from slides)</h3>
+  <div class="warn"><strong>Belady's Anomaly</strong>: In FIFO, increasing the number of frames can INCREASE page faults. More memory = worse performance. Counterintuitive! Only FIFO suffers this. LRU and OPT have the "stack property" — immune to Belady's.</div>
+  <div class="eg"><div class="el">📊 Belady's Anomaly Example (directly from slides)</div>
+    <p>Reference String: <strong>1 2 3 4 1 2 5 1 2 3 4 5</strong></p>
+    <p>With <strong>3 frames (FIFO)</strong>: Hits=3, Page Faults=<strong>9</strong></p>
+    <p>With <strong>4 frames (FIFO)</strong>: Hits=2, Page Faults=<strong>10</strong></p>
+    <p>Frames increased → MORE faults! This is Belady's Anomaly. FIFO is suffering from it.</p>
+  </div>
+
+  <h3 class="c4">Solved FIFO (3 frames) — Reference String from slides: 7 0 1 2 0 3 0 4 2 3 0 3 1 2 0</h3>
+  <div class="tw"><table style="font-size:.73rem">
+    <tr><th>Ref</th><th>7</th><th>0</th><th>1</th><th>2</th><th>0</th><th>3</th><th>0</th><th>4</th><th>2</th><th>3</th><th>0</th><th>3</th><th>1</th><th>2</th><th>0</th></tr>
+    <tr><td>F1</td><td>7</td><td>7</td><td>7</td><td>2</td><td>2</td><td>2</td><td>2</td><td>4</td><td>4</td><td>4</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+    <tr><td>F2</td><td>—</td><td>0</td><td>0</td><td>0</td><td>0</td><td>3</td><td>3</td><td>3</td><td>2</td><td>2</td><td>2</td><td>2</td><td>1</td><td>1</td><td>1</td></tr>
+    <tr><td>F3</td><td>—</td><td>—</td><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td><td>3</td><td>3</td><td>3</td><td>3</td><td>2</td><td>2</td></tr>
+    <tr><td>Result</td>
+      <td class="fault">F</td><td class="fault">F</td><td class="fault">F</td><td class="fault">F</td>
+      <td class="hit">H</td><td class="fault">F</td><td class="fault">F</td><td class="fault">F</td>
+      <td class="fault">F</td><td class="fault">F</td><td class="fault">F</td><td class="hit">H</td>
+      <td class="fault">F</td><td class="fault">F</td><td class="fault">F</td>
+    </tr>
+  </table></div>
+  <p><strong>Page Faults = 13, Hits = 2 &nbsp;|&nbsp; Hit Ratio = 2/15 = 13.3%</strong></p>
+
+  <h3 class="c4">Solved LRU (3 frames) — Same Reference String from slides</h3>
+  <div class="tw"><table style="font-size:.73rem">
+    <tr><th>Ref</th><th>7</th><th>0</th><th>1</th><th>2</th><th>0</th><th>3</th><th>0</th><th>4</th><th>2</th><th>3</th><th>0</th><th>3</th><th>1</th><th>2</th><th>0</th></tr>
+    <tr><td>F1</td><td>7</td><td>7</td><td>7</td><td>2</td><td>2</td><td>2</td><td>2</td><td>4</td><td>4</td><td>4</td><td>0</td><td>0</td><td>0</td><td>2</td><td>2</td></tr>
+    <tr><td>F2</td><td>—</td><td>0</td><td>0</td><td>0</td><td>0</td><td>3</td><td>3</td><td>3</td><td>2</td><td>2</td><td>2</td><td>2</td><td>1</td><td>1</td><td>0</td></tr>
+    <tr><td>F3</td><td>—</td><td>—</td><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td><td>3</td><td>3</td><td>3</td><td>3</td><td>3</td><td>3</td></tr>
+    <tr><td>Result</td>
+      <td class="fault">F</td><td class="fault">F</td><td class="fault">F</td><td class="fault">F</td>
+      <td class="hit">H</td><td class="fault">F</td><td class="fault">F</td><td class="fault">F</td>
+      <td class="fault">F</td><td class="fault">F</td><td class="fault">F</td><td class="hit">H</td>
+      <td class="fault">F</td><td class="fault">F</td><td class="fault">F</td>
+    </tr>
+  </table></div>
+  <p><strong>Page Faults = 12, Hits = 3 (LRU slightly better than FIFO here)</strong></p>
+
+  <div class="iq-sec">
+    <div class="iq-head">📝 Important Questions</div>
+    <div class="iq"><span class="qn">Q1</span><span class="qt">Explain Belady's Anomaly with the exact example from slides. Which algorithm suffers it?</span>
+    <div class="ans"><strong>Ans:</strong> Belady's Anomaly = increasing frames causes MORE page faults in FIFO. From slides: reference string 1 2 3 4 1 2 5 1 2 3 4 5. With 3 frames FIFO: 9 faults. With 4 frames FIFO: 10 faults. 4 frames → 1 extra fault. This is Belady's Anomaly. Only FIFO suffers it. LRU and OPT are immune (stack property).</div></div>
+    <div class="iq"><span class="qn">Q2</span><span class="qt">Why does LRU not suffer Belady's Anomaly? What is the stack property?</span>
+    <div class="ans"><strong>Ans:</strong> Stack property: set of pages in memory with n frames is always a subset of pages with n+1 frames. LRU and OPT satisfy this — adding a frame never causes a page to be evicted that wouldn't be evicted with fewer frames. FIFO does NOT have stack property — changing frame count can completely reorder which pages are in memory.</div></div>
+    <div class="iq"><span class="qn">Q3</span><span class="qt">Reference string: 3 2 1 3 4 1 6 2 4 3 4 2 1 4 5 2 1 3 4. Calculate page faults with 3 frames using FIFO.</span>
+    <div class="ans"><strong>Ans (from slides):</strong> Trace each reference: F1,F2,F3 rotate. Faults occur when page not in any frame. Hits when page already in frame. This reference string appears in slides — count fault (F) and hit (H) markers. Hit Ratio = Hits/Total references × 100%. Page Fault Ratio = Faults/Total × 100%.</div></div>
+    <div class="iq"><span class="qn">Q4</span><span class="qt">Why is Optimal page replacement theoretical only?</span>
+    <div class="ans"><strong>Ans:</strong> OPT requires knowing future page references before they happen — impossible in real running systems (we can't see the future). It's used only as a benchmark to measure how well real algorithms (LRU, FIFO) compare to the theoretical minimum number of page faults. OPT guarantees fewest possible faults for any reference string and frame count.</div></div>
+  </div>
+</div>
+</div>
+
+<!-- ═══════════ UNIT V ═══════════ -->
+<div class="udiv d5" data-u="u5">
+  <div class="un">V</div>
+  <div><div class="uname">Mass Storage &amp; Disk Scheduling</div><div class="udet">HDD Structure · FCFS · SSTF · SCAN · C-SCAN · LOOK · C-LOOK · All Solved Problems</div></div>
+</div>
+
+<div class="acc" data-u="u5">
+<div class="ach" onclick="tog(this)">
+  <div class="ati">💿 Disk Scheduling — All Algorithms Solved with Both Problems <span class="utag t5">Unit V</span></div>
+  <svg class="chv" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+</div>
+<div class="acb">
+  <div class="def c5"><strong>Disk Scheduling</strong> determines the order in which I/O requests are serviced to minimize <em>seek time</em> (arm movement to cylinder). Seek time + rotational latency + transfer time = total disk access time.</div>
+
+  <h3 class="c5">Algorithm Summary</h3>
+  <div class="tw"><table>
+    <tr><th>Algorithm</th><th>Strategy</th><th>Starvation?</th><th>Best For</th></tr>
+    <tr><td>FCFS</td><td>Service in exact arrival order</td><td>No</td><td>Light load, fairness</td></tr>
+    <tr><td>SSTF</td><td>Always pick request closest to current head</td><td>Yes — far requests starve</td><td>Best avg seek time</td></tr>
+    <tr><td>SCAN (Elevator)</td><td>Move in one direction, service all, reach end (cylinder 199), then reverse</td><td>No</td><td>Heavy uniform load</td></tr>
+    <tr><td>C-SCAN</td><td>One direction to end (199), jump to 0 without servicing, continue</td><td>No</td><td>More uniform wait time</td></tr>
+    <tr><td>LOOK</td><td>Like SCAN but only goes to last request (not to end), then reverses</td><td>No</td><td>Better than SCAN</td></tr>
+    <tr><td>C-LOOK</td><td>Like C-SCAN but jumps to smallest request (not to 0)</td><td>No</td><td>Best of C-SCAN</td></tr>
+  </table></div>
+
+  <h3 class="c5">Problem 1 (from slides) — Queue: 98,183,41,122,14,124,65,67 | Head: 53 | Direction: toward higher</h3>
+  <div class="eg"><div class="el">FCFS — service in order given</div>
+    <p>53→98→183→41→122→14→124→65→67</p>
+    <p>= |98-53|+|183-98|+|183-41|+|122-41|+|122-14|+|124-14|+|124-65|+|67-65|</p>
+    <p>= 45+85+142+81+108+110+59+2 = <strong>632 cylinders</strong></p>
+  </div>
+  <div class="eg"><div class="el">SSTF — always pick closest to head</div>
+    <p>53→65→67→41→14→98→122→124→183</p>
+    <p>= 12+2+26+27+84+24+2+59 = <strong>236 cylinders</strong> (best!)</p>
+  </div>
+  <div class="eg"><div class="el">SCAN — go to 199 then reverse</div>
+    <p>UP: 53→65→67→98→122→124→183→199 | DOWN: 199→41→14</p>
+    <p>= 12+2+31+24+2+59+16+158+27 = <strong>331 cylinders</strong></p>
+  </div>
+  <div class="eg"><div class="el">C-SCAN — go to 199, jump to 0, continue</div>
+    <p>53→65→67→98→122→124→183→199→(jump)→0→14→41</p>
+    <p>= 12+2+31+24+2+59+16+199+14+27 = <strong>386 cylinders</strong></p>
+  </div>
+  <div class="eg"><div class="el">LOOK — go to last request (183) then reverse</div>
+    <p>UP: 53→65→67→98→122→124→183 | DOWN: 183→41→14</p>
+    <p>= 12+2+31+24+2+59+142+27 = <strong>299 cylinders</strong></p>
+  </div>
+  <div class="eg"><div class="el">C-LOOK — go to 183, jump to smallest request (14)</div>
+    <p>53→65→67→98→122→124→183→(jump)→14→41</p>
+    <p>= 12+2+31+24+2+59+169+27 = <strong>326 cylinders</strong></p>
+  </div>
+
+  <h3 class="c5">Problem 2 (Homework from slides) — Queue: 82,170,43,140,24,16,190 | Head: 50 | Direction: toward higher</h3>
+  <div class="eg"><div class="el">All Answers (from slides)</div>
+    <p><strong>FCFS:</strong> 50→82→170→43→140→24→16→190 = (82-50)+(170-82)+(170-43)+(140-43)+(140-24)+(24-16)+(190-16) = 32+88+127+97+116+8+174 = <strong>642</strong></p>
+    <p><strong>SSTF:</strong> 50→43→24→16→82→140→170→190 = 7+19+8+66+58+30+20 = <strong>208</strong></p>
+    <p><strong>SCAN (to 199):</strong> 50→82→140→170→190→199→43→24→16 = 32+58+30+20+9+156+19+8 = <strong>332</strong></p>
+    <p><strong>LOOK (to 190):</strong> 50→82→140→170→190→43→24→16 = 32+58+30+20+147+19+8 = <strong>314</strong></p>
+    <p><strong>C-SCAN (to 199, jump to 0):</strong> 50→82→140→170→190→199→0→16→24→43 = 32+58+30+20+9+199+16+8+19 = <strong>391</strong></p>
+    <p><strong>C-LOOK (to 190, jump to 16):</strong> 50→82→140→170→190→16→24→43 = 32+58+30+20+174+8+19 = <strong>341</strong></p>
+  </div>
+
+  <div class="iq-sec">
+    <div class="iq-head">📝 Important Questions</div>
+    <div class="iq"><span class="qn">Q1</span><span class="qt">Explain SSTF disk scheduling. What is its main disadvantage?</span>
+    <div class="ans"><strong>Ans:</strong> SSTF = always service the request with shortest seek time from current head position. Advantage: minimizes average seek time (best performance). Disadvantage: starvation — if requests keep arriving near the current head position, requests at far cylinders may never be serviced. Also similar to SJF — may not be optimal overall.</div></div>
+    <div class="iq"><span class="qn">Q2</span><span class="qt">Why is SCAN called elevator algorithm? How does LOOK improve on SCAN?</span>
+    <div class="ans"><strong>Ans:</strong> SCAN acts like a building elevator: moves in one direction, picks up all requests on the way, reaches the end (last cylinder 199), then reverses direction — just like elevator going to top floor then coming down. LOOK improves SCAN: instead of going all the way to cylinder 0 or 199, only goes as far as the last pending request, saving unnecessary arm travel.</div></div>
+    <div class="iq"><span class="qn">Q3</span><span class="qt">What is seek time? What is rotational latency? Which does disk scheduling minimize?</span>
+    <div class="ans"><strong>Ans:</strong> Seek time = time to move the R/W head to the required cylinder (track) — largest and most variable component. Rotational latency = time for the required sector to rotate under the head (depends on RPM). Disk scheduling minimizes SEEK TIME by optimizing cylinder access order. Rotational latency is hardware-controlled and cannot be optimized by the OS scheduler.</div></div>
+    <div class="iq"><span class="qn">Q4</span><span class="qt">Disk request queue: 55, 58, 39, 18, 90, 160, 150, 38, 184. Head starts at 100. Moving toward lower. Apply SCAN.</span>
+    <div class="ans"><strong>Ans:</strong> Going DOWN: 100→90→58→55→39→38→18→0 | Going UP: 0→150→160→184. Movements = (100-90)+(90-58)+(58-55)+(55-39)+(39-38)+(38-18)+(18-0)+(150-0)+(160-150)+(184-160) = 10+32+3+16+1+20+18+150+10+24 = <strong>284 cylinders</strong></div></div>
+    <div class="iq"><span class="qn">Q5</span><span class="qt">When would you choose FCFS vs SSTF vs SCAN in practice?</span>
+    <div class="ans"><strong>Ans:</strong> FCFS: when fairness is priority, low load, requests equally distributed — no starvation guaranteed. SSTF: when throughput is critical and starvation risk is acceptable — embedded systems, batch jobs. SCAN/LOOK: heavy mixed workload — best balance of performance, fairness, no starvation. Most real OS (Linux, Windows) use variants of LOOK/C-LOOK.</div></div>
+    <div class="iq"><span class="qn">Q6</span><span class="qt">What is the difference between C-SCAN and C-LOOK?</span>
+    <div class="ans"><strong>Ans:</strong> C-SCAN: goes to last cylinder (199), then jumps back to cylinder 0 (no service on return), then moves forward servicing requests. C-LOOK: goes to last REQUEST cylinder (190 in example), then jumps to first REQUEST cylinder (16), no servicing on jump. C-LOOK is more efficient — doesn't travel to 0 or 199 unnecessarily, saving cylinder movements.</div></div>
+  </div>
+</div>
+</div>
+
+<!-- ═══════════ CHEAT SHEET ═══════════ -->
+<div class="udiv dX" data-u="all" style="margin-top:2.5rem">
+  <div class="un">⚡</div>
+  <div><div class="uname">Quick Revision Cheat Sheet</div><div class="udet">Last-minute formulas and key facts — all 5 units</div></div>
+</div>
+
+<div class="acc on" data-u="all">
+<div class="ach" onclick="tog(this)">
+  <div class="ati">🏆 All Units — Key Facts, Formulas &amp; Comparisons</div>
+  <svg class="chv" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+</div>
+<div class="acb">
+  <h3 class="c1">Unit I</h3>
+  <p>• Kernel = core of OS always in memory | User mode ↔ Kernel mode via system call (trap)</p>
+  <p>• Monolithic: Linux, UNIX, Windows (fast, large) | Microkernel: Minix, QNX, Mach (stable, slow IPC)</p>
+  <p>• 5 system call types: Process Control, File Mgmt, Device Mgmt, Info Maintenance, Communication</p>
+  <p>• Interrupt = async from hardware | Trap = sync from software | Both switch to kernel mode</p>
+  <p>• VM: Host OS (physical) → Hypervisor → Guest OS (virtual)</p>
+  <p>• Hard RTOS: must meet deadline (missiles, cars) | Soft RTOS: occasional miss OK (smartphones)</p>
+
+  <h3 class="c2">Unit II</h3>
+  <p>• Process states: New→Ready⇌Running→Waiting→Terminated. Also: Suspended-Ready, Suspended-Blocked</p>
+  <p>• PCB = PID+State+PC+Registers+Memory+I/O+Accounting. Kernel data structure for each process</p>
+  <p>• Context switch = save PCB → scheduler picks next → load PCB. Pure overhead. No useful work done.</p>
+  <p>• Thread shares: code, data, heap, files. Thread private: PC, registers, stack</p>
+  <p>• ULT: fast switch, no parallelism, blocking blocks all | KLT: true parallelism, slower switch</p>
+  <p>• Long-term (job, rare) → Medium-term (swapper, moderate) → Short-term (CPU, every ms)</p>
+  <p>• <strong>TAT = CT − AT | WT = TAT − BT | Avg = Sum/n</strong></p>
+  <p>• FCFS: fair, no starvation | SJF: min avg WT, starvation | RR: no starvation, good response</p>
+
+  <h3 class="c3">Unit III</h3>
+  <p>• CS requirements: Mutual Exclusion + Progress + Bounded Waiting</p>
+  <p>• Mutex: boolean available=1. acquire: busy-wait then lock. release: unlock. Busy waiting = overhead</p>
+  <p>• Semaphore: wait(S)=P=decrement, signal(S)=V=increment. Both MUST be atomic</p>
+  <p>• Binary sem = 0 or 1 (like mutex). Counting sem = 0 to N (N resources)</p>
+  <p>• Bounded buffer: empty=N, full=0, mutex=1. Order: wait(resource)→wait(mutex)→...→signal(mutex)→signal(resource)</p>
+  <p>• Deadlock needs ALL 4: Mutual Exclusion + Hold&amp;Wait + No Preemption + Circular Wait</p>
+  <p>• <strong>Need = Max − Allocation</strong> | Safe if safe sequence found using Work vector</p>
+  <p>• Safe → may avoid deadlock | Unsafe → risk of deadlock | Deadlocked → processes permanently blocked</p>
+
+  <h3 class="c4">Unit IV</h3>
+  <p>• Paging: fixed pages ↔ frames. Page table maps logical→physical. Eliminates external fragmentation</p>
+  <p>• Internal frag: fixed partitions (wasted inside). External frag: variable partitions (free but non-contiguous)</p>
+  <p>• Page fault → OS brings page from disk. Demand paging = load only what's accessed</p>
+  <p>• FIFO: replace oldest | LRU: replace least recently used | OPT: replace furthest future use</p>
+  <p>• <strong>Belady's Anomaly: FIFO only</strong> — more frames can cause MORE page faults</p>
+  <p>• LRU + OPT: stack property → immune to Belady's. OPT = theoretical minimum, not practical</p>
+  <p>• Thrashing = CPU spends more time swapping than executing. Fix: reduce multiprogramming</p>
+
+  <h3 class="c5">Unit V</h3>
+  <p>• Seek time = arm to cylinder | Rotational latency = sector under head | Both make disk access time</p>
+  <p>• FCFS: fair, worst performance | SSTF: best avg seek, starvation possible</p>
+  <p>• SCAN: elevator to ends | LOOK: only to last request | C-SCAN/C-LOOK: one-directional, uniform wait</p>
+  <p>• <strong>Total movement = Σ|h[i+1] − h[i]|</strong> for each consecutive pair in service order</p>
+
+  <div class="eg"><div class="el">🔑 All Key Formulas at a Glance</div>
+    <p><strong>Need = Max − Allocation</strong> (Banker's) &nbsp;|&nbsp; <strong>TAT = CT − AT</strong> &nbsp;|&nbsp; <strong>WT = TAT − BT</strong></p>
+    <p><strong>Disk Movement = Σ|h[i+1]−h[i]|</strong> &nbsp;|&nbsp; <strong>Hit Ratio = Hits/(Hits+Faults)</strong></p>
+    <p><strong>Available = Total − ΣAllocation</strong> &nbsp;|&nbsp; <strong>Avg WT = ΣWT / n</strong></p>
+  </div>
+</div>
+</div>
+
+</main>
+<script>
+function tog(h){h.parentElement.classList.toggle('on')}
+
+function filter(u,el){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));
+  el.classList.add('on');
+  document.querySelectorAll('[data-u]').forEach(s=>{
+    s.style.display=(u==='all'||s.dataset.u===u||s.dataset.u==='all')?'':'none';
+  });
+  if(u!=='all'){
+    let first=true;
+    document.querySelectorAll('.acc[data-u="'+u+'"]').forEach(a=>{
+      if(first){a.classList.add('on');first=false;}
+      else a.classList.remove('on');
+    });
+  }
+}
+
+function search(){
+  const q=document.getElementById('q').value.trim().toLowerCase();
+  if(!q){filter('all',document.querySelector('.tab.all'));return;}
+  document.querySelectorAll('[data-u]').forEach(s=>{
+    const ok=s.innerText.toLowerCase().includes(q);
+    s.style.display=ok?'':'none';
+    if(ok&&s.classList.contains('acc'))s.classList.add('on');
+  });
+}
+</script>
+</body>
+</html>
